@@ -1,13 +1,13 @@
 # Secure Network Devices
 ## 📄Description
+In this lab, basic security settings were configured on router RTR-A and switch SW-1. The configuration included password protection, SSH remote access, login protection against brute-force attacks, and session timeouts. Unused switch ports were also disabled to reduce security risks. Finally, connectivity to the switch management interface was tested from local and remote networks.
 
 ## 📌Objectives
-✔  <br>
-✔  <br> 
-✔  <br>
-✔  <br>
-✔  <br>
-✔  <br>
+✔ Configure basic security settings on a router and a switch. <br> 
+✔ Secure device access using passwords and SSH. <br> 
+✔ Protect network devices from unauthorized access. <br>
+✔ Disable unused switch ports and configure remote management. <br>
+
 ## 🌐Network Topology
 <img src="images/Topology.png" width="500">
 
@@ -22,12 +22,17 @@
 | **Remote PC** | NIC | `192.168.2.10` | `255.255.255.0` | `192.168.2.1` |
 
 ## 🖥️PC Configuration
-<img src="images/.png" width="800">
+<h3><b>PC<br></b></h3>
+<img src="images/PC.png" width="600">
+
+<h3><b>Laptop<br></b></h3>
+<img src="images/Laptop.png" width="600">
+
+<h3><b>Remote PC<br></b></h3>
+<img src="images/Remote PC.png" width="600">
 
 ## ⚙️Router and switch configuration
 <h3><b>Router RTA-A<br></b></h3>
-
- <br>
 
 ```
 Router>enable
@@ -70,8 +75,6 @@ Building configuration...
 ```
 
 <h3><b>Switch SW1<br></b></h3>
-
- <br>
 
 ```
 Switch>enable
@@ -261,10 +264,7 @@ The first ping requests resulted in timeouts because the devices needed to resol
 
 ## 📚What I Learned
 <b>During this lab I practiced:</b><br>
-➜  <br>
-➜  <br>
-➜  <br>
-➜  <br>
-➜  <br>
-➜  <br>
-➜  <br>
+➜ How to secure network devices and manage user access. <br>
+➜ How to configure SSH and protect against brute-force attacks. <br>
+➜ How to secure unused switch ports. <br>
+➜ How to configure and verify remote access to a switch from different networks. <br>
