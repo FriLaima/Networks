@@ -9,7 +9,7 @@
 ✔  <br>
 ✔  <br>
 ## 🌐Network Topology
-<img src="images/Topology.png" width="250">
+<img src="images/Topology.png" width="500">
 
 ## 📋Addressing Table
 | **Device** | **Interface** | **Address** | **Mask** | **Gateway** |
