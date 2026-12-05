@@ -9,7 +9,7 @@ In this lab, several network connectivity issues were identified and resolved in
 ✔ Document Findings and Configuration Changes. <br>
 
 ## 🌐Network Topology
-<img src="images/Topology.png" width="500">
+<img src="image/Topology.jpg" width="600">
 
 ## 📋Addressing Table
 | **Device** | **Interface** | **Address** | **Mask** | **Gateway** |
