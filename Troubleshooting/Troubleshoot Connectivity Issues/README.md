@@ -96,7 +96,7 @@ FastEthernet0/5 is up, line protocol is up (connected)
 
 Changed speed to 100 Mbps and duplex to full:
 
-```text
+```
 S1#show interfaces fastethernet 0/5
 FastEthernet0/5 is up, line protocol is up (connected)
   Hardware is Lance, address is 0001.97a7.3605 (bia 0001.97a7.3605)
@@ -126,7 +126,7 @@ FastEthernet0/5 is up, line protocol is up (connected)
 
 **Problem:**
 
-Incorrect default gateway (192.168.1.0).
+Incorrect default gateway (`192.168.1.0`).
 
 **Solution:**
 
@@ -196,7 +196,7 @@ R1(config)#ip route 0.0.0.0 0.0.0.0 10.1.1.2
 
 Management interface was administratively down:
 
-```text
+```
 interface Vlan1
  ip address 192.168.1.2 255.255.255.0
  shutdown
@@ -210,6 +210,7 @@ Enabled the interface using no shutdown.
 The connectivity issues were fixed by correcting the device configurations. On PC-A, the missing default gateway was set to `192.168.1.1`. On switch S1, port FastEthernet 0/5 was changed from 10 Mbps half-duplex to 100 Mbps full-duplex, and the incorrect default gateway was changed from `192.168.1.0` to `192.168.1.1`. On router R1, the incorrect bandwidth setting was removed, and the speed and duplex on GigabitEthernet 0/0/1 were set to 100 Mbps and full-duplex. A static default route was also added using `10.1.1.2` as the next hop. Finally, the S1 VLAN 1 management interface was enabled using no shutdown.
 
 ## 🧪Testing
+<h3><b>Ping from R1 to 209.165.200.226<br></b></h3>
 
 ```
 R1#ping 209.165.200.226
@@ -220,6 +221,8 @@ Sending 5, 100-byte ICMP Echos to 209.165.200.226, timeout is 2 seconds:
 Success rate is 100 percent (5/5), round-trip min/avg/max = 0/0/0 ms
 ```
 
+<h3><b>Ping from S1 to 209.165.200.226<br></b></h3>
+
 ```
 S1#ping 209.165.200.226
 
@@ -228,6 +231,8 @@ Sending 5, 100-byte ICMP Echos to 209.165.200.226, timeout is 2 seconds:
 !!!!!
 Success rate is 100 percent (5/5), round-trip min/avg/max = 0/0/0 ms
 ```
+
+<h3><b>Ping from PC-A to 209.165.200.226<br></b></h3>
 
 ```
 C:\>ping 209.165.200.226
@@ -244,6 +249,8 @@ Ping statistics for 209.165.200.226:
 Approximate round trip times in milli-seconds:
     Minimum = 0ms, Maximum = 1ms, Average = 0m
 ```
+
+<h3><b>Ping from PC-A to 192.168.1.1 (default gateway)<br></b></h3>
 
 ```
 C:\>ping 192.168.1.1
