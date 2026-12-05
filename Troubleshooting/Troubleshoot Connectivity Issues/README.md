@@ -1,12 +1,12 @@
 # Troubleshoot Connectivity Issues - Physical Mode
 ## 📄Description
-
+In this lab, several network connectivity issues were identified and resolved in a network consisting of PCs, switches, and routers. The troubleshooting process included checking IP configuration, default gateways, interface speed and duplex settings, and routing information. After identifying the problems, the incorrect settings were corrected and connectivity to an external server was tested.
 
 ## 📌Objectives
-✔  <br> 
-✔  <br> 
-✔  <br>
-✔  <br>
+✔ Identify the Problem. <br> 
+✔ Implement Network Changes. <br> 
+✔ Verify Full Functionality. <br>
+✔ Document Findings and Configuration Changes. <br>
 
 ## 🌐Network Topology
 <img src="images/Topology.png" width="500">
@@ -270,7 +270,8 @@ Approximate round trip times in milli-seconds:
 
 ## 📚What I Learned
 <b>During this lab I practiced:</b><br>
-➜  <br>
-➜  <br>
-➜  <br>
-➜  <br>
+➜ How to troubleshoot connectivity issues using network commands and device outputs. <br>
+➜ How to identify incorrect IP settings, default gateways, and interface configurations. <br>
+➜ How to configure interface speed and duplex settings. <br>
+➜ How to add a static default route to provide access to external networks. <br>
+➜ How to verify network connectivity after troubleshooting. <br>
