@@ -14,13 +14,42 @@ The calculated IPv4 addresses and subnet masks were assigned to the router inter
 <h3><b>VLSM Addressing Scheme<br></b></h3>
 The 192.168.33.128/25 network provides 126 usable host addresses. A total of 6 subnets were required for the topology. <br>
 
+| Subnet Description | Number of Hosts Needed | Network Address / CIDR | First Host Address | Broadcast Address |
+|---|---:|---|---|---|
+| BR1 LAN | 40 | `192.168.33.128/26` | `192.168.33.129` | `192.168.33.191` |
+| BR2 LAN | 25 | `192.168.33.192/27` | `192.168.33.193` | `192.168.33.223` |
+| BR2 IoT LAN | 5 | `192.168.33.224/29` | `192.168.33.225` | `192.168.33.231` |
+| BR2 CCTV LAN | 4 | `192.168.33.232/29` | `192.168.33.233` | `192.168.33.239` |
+| BR2 HVAC C2 LAN | 4 | `192.168.33.240/29` | `192.168.33.241` | `192.168.33.247` |
+| BR1-BR2 Link | 2 | `192.168.33.248/30` | `192.168.33.249` | `192.168.33.251` |
 
 The subnets were allocated from the largest host requirement to the smallest, which allows the available address space to be used efficiently.
 <h3><b>Device Addressing Table<br></b></h3>
 
+| Device | Interface | IP Address | Subnet Mask | Device Interface |
+|---|---|---|---|---|
+| BR1 | G0/0/0 | `192.168.33.249` | `255.255.255.252` | BR1-BR2 Link |
+| BR1 | G0/0/1 | `192.168.33.129` | `255.255.255.192` | 40 Host LAN |
+| BR2 | G0/0/0 | `192.168.33.250` | `255.255.255.252` | BR1-BR2 Link |
+| BR2 | G0/0/1 | `192.168.33.193` | `255.255.255.224` | 25 Host LAN |
 
 ## ⚙️Router BR-2 configuration
-<img src="images/BR-2.jpg" width="700">
+
+```
+BR2(config)#interface g0/0/0
+BR2(config-if)#ip add 192.168.33.250 255.255.255.252
+BR2(config-if)#description BR1-BR2 Link
+BR2(config-if)#no shut
+
+BR2(config-if)#exit
+BR2(config)#interface g0/0/1
+BR2(config-if)#ip add 192.168.33.193 255.255.255.224
+BR2(config-if)#description Connected to S2
+BR2(config-if)#no shut
+
+BR2(config-if)#exit
+BR2(config)#end
+```
 
 ## 🧪Testing
 Connectivity between the routers was tested using the `ping` command.
