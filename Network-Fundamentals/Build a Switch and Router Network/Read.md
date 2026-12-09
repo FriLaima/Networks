@@ -10,7 +10,13 @@ A small network was configured, consisting of router R1, switch S1, and two end 
 <img src="images/Topology.png" width="700">
 
 ## 📋Addressing Table
-<img src="images/Add table.png" width="700">
+| Device | Interface | IP Address / Prefix | Default Gateway |
+|---|---|---|---|
+| R1 | G0/0/0 | `192.168.0.1/24`<br>`2001:db8:acad::1/64`<br>`fe80::1` | N/A |
+| R1 | G0/0/1 | `192.168.1.1/24`<br>`2001:db8:acad:1::1/64`<br>`fe80::1` | N/A |
+| S1 | VLAN 1 | `192.168.1.2/24` | `192.168.1.1` |
+| PC-A | NIC | `192.168.1.3/24`<br>`2001:db8:acad:1::3/64` | `192.168.1.1`<br>`fe80::1` |
+| PC-B | NIC | `192.168.0.3/24`<br>`2001:db8:acad::3/64` | `192.168.0.1`<br>`fe80::1` |
 
 ## 🖥️PC Configuration
 <h3><b>PC-A<br></b></h3>
@@ -21,10 +27,42 @@ A small network was configured, consisting of router R1, switch S1, and two end 
 
 ## ⚙️Router and switch configuration
 <h3><b>Router R1<br></b></h3>
-<img src="images/Conf R1.png" width="370">
 
+```
+R1(config)#interface g0/0/0
+R1(config-if)#ip add 192.168.0.1 255.255.255.0
+R1(config-if)#ipv6 add 2001:db8:acad::1/64
+R1(config-if)#ipv6 add fe80::1 link-local
+R1(config-if)#no shut
+
+R1(config-if)#exit
+R1(config)#interface g0/0/1
+R1(config-if)#ip add 192.168.1.1 255.255.255.0
+R1(config-if)#ipv6 add 2001:db8:acad:1::1/64
+R1(config-if)#ipv6 add fe80::1 link-local
+R1(config-if)#no shut
+
+R1(config-if)#exit
+R1(config)#interface g0/0/1
+R1(config-if)#description Connected to F0/5 on S1
+R1(config-if)#exit
+R1(config)#interface g0/0/0
+R1(config-if)#description Connected to Host PC-B
+R1(config-if)#exit
+R1(config)#ipv6 unicast-routing
+R1(config)#exit
+```
 <h3><b>Switch S1<br></b></h3>
-<img src="images/Conf S1.png" width="500">
+
+```
+S1(config)#interface vlan 1
+S1(config-if)#ip add 192.168.1.2 255.255.255.0
+S1(config-if)#no shut
+
+S1(config-if)#exit
+S1(config)#ip default-gateway 192.168.1.1
+S1(config)#exit
+```
 
 ## 🔍Verification
 After configuration, connectivity and device settings were verified using `show` commands. <br>
