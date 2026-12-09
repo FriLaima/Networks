@@ -10,7 +10,13 @@ IPv6 addresses were manually configured on the router, switch, and PCs. IPv6 rou
 <img src="images/Topology.jpg" width="700">
 
 ## 📋Addressing Table
-<img src="images/Add table.jpg" width="700">
+| Device | Interface | IPv6 Address | Prefix Length | Default Gateway |
+|---|---|---|---|---|
+| R1 | G0/0/0 | `2001:db8:acad:a::1` | 64 | N/A |
+| R1 | G0/0/1 | `2001:db8:acad:1::1` | 64 | N/A |
+| S1 | VLAN 1 | `2001:db8:acad:1::b` | 64 | N/A (`fe80::1`) |
+| PC-A | NIC | `2001:db8:acad:1::3` | 64 | `fe80::1` |
+| PC-B | NIC | `2001:db8:acad:a::3` | 64 | `fe80::1` |
 
 ## 🖥️PC Configuration
 <h3><b>PC-A<br></b></h3>
@@ -21,14 +27,66 @@ IPv6 addresses were manually configured on the router, switch, and PCs. IPv6 rou
 ## ⚙️Router and switch configuration
 <h3><b>R1<br></b></h3>
 The device’s basic settings have been configured.
-<img src="images/Conf R1.png" width="500">
+
+```
+Router>enable
+Router#conf term
+Router(config)#hostname R1
+R1(config)#enable secret class
+R1(config)#line console 0
+R1(config-line)#password cisco
+R1(config-line)#login
+R1(config-line)#exit
+R1(config)#service password-encryption
+R1(config)#ipv6 unicast-routing
+
+R1(config)#interface g0/0/0
+R1(config-if)#ipv6 add 2001:db8:acad:a::1/64
+R1(config-if)#no shut
+R1(config-if)#exit
+
+R1(config)#interface g0/0/1
+R1(config-if)#ipv6 add 2001:db8:acad:1::1/64
+R1(config-if)#no shut
+```
+
 IPv6 global unicast addresses were assigned to both Ethernet interfaces. The same link-local address fe80::1 was manually configured on both interfaces.
-<img src="images/IPv6 link-local.png" width="500">
+
+```
+R1#conf t
+R1(config)#interface g0/0/0
+R1(config-if)#ipv6 add fe80::1 link-local
+
+R1(config-if)#interface g0/0/1
+R1(config-if)#ipv6 add fe80::1 link-local
+R1(config-if)#end
+```
 <h3><b>S1<br></b></h3>
 The device’s basic settings have been configured.
-<img src="images/Conf S1.png" width="500">
+
+```
+Switch>enable
+Switch#conf t
+Switch(config)#hostname S1
+S1(config)#enable secret class
+S1(config)#line console 0
+S1(config-line)#password cisco
+S1(config-line)#login
+S1(config-line)#exit
+S1(config)#line vty 0 4
+S1(config-line)#password cisco
+S1(config-line)#login
+S1(config-line)#exit
+S1(config)#service password-encryption
+```
 The management interface VLAN 1 was configured with an IPv6 address.
-<img src="images/Interf vlan1.png" width="500">
+
+```
+S1(config)#interface vlan 1
+S1(config-if)#ipv6 add 2001:db8:acad:1::b/64
+S1(config-if)#ipv6 add fe80::1 link-local
+S1(config-if)#no shut
+```
 
 ## 🔍Verification
 <h3><b>R1<br></b></h3>
